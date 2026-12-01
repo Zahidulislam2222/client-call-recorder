@@ -1,0 +1,41 @@
+# Every message the recorder shows. {0}, {1} ... are filled in by the scripts.
+@{
+  Started            = "RECORDING STARTED`n`nTell the client the call is being recorded{0}.`nPress `"Stop Call Recording`" ({1}) when the call ends."
+  AiNotice           = ' and that notes are made with AI'
+  AlreadyRecording   = 'Already recording this call. Press "Stop Call Recording" when the call ends.'
+  ObsRecordingOther  = "OBS is already recording something else (not a call recording).`n`nStop that recording in OBS first, then press Start again."
+  ObsOutputsBusy     = "OBS is busy ({0}).`n`nTurn that off in OBS, or close OBS, then press Start again."
+  CannotControl      = "OBS is open but the recorder cannot control it.`n`nIf OBS asked about Safe Mode, choose 'Run in Normal Mode'. Otherwise close OBS and press Start again."
+  StartTimeout       = "Recording did NOT start, so OBS was put back the way it was.`n`nPress Start again. If OBS shows a 'Crash Detected' box, choose 'Run in Normal Mode'."
+  StopNotProcessed   = "These call folders were saved but not checked yet; they will be checked on the next Stop:`n{0}"
+  ProcessingFailed   = "Processing failed for:`n{0}`n{1}"
+  CheckMeMissing     = 'Your voice is missing: check Windows Settings > Sound > Input (the right microphone, not muted), and in the call app set the microphone to the Windows default (the recorder only records that one).'
+  SpeakerSourceName        = 'Speaker: {0}'
+  DefaultSpeakerSourceName = 'Computer sound (Windows default speaker)'
+  SpeakerFallback    = "`n`nWARNING: only the Windows default speaker is being recorded (your speakers could not be listed, or all of them are in skipSpeakersNamed in config.json). A WhatsApp call may lose the client's voice. Details: logs\recorder.log in the project folder"
+  CheckClientMissing = 'Client voice is missing: the call sound did not reach any speaker the recorder listens to. Is that speaker named in skipSpeakersNamed in config.json, or was the call answered on the phone? The speakers used are listed in logs\recorder.log in the project folder.'
+  CheckMeQuiet       = 'Your voice was recorded much quieter than it should be. The "Balanced sound" line above says how much it was turned up and where. To fix it at the source: Windows Settings > System > Sound > More sound settings > Recording > your microphone > Properties > Levels: raise "Microphone Boost" (+10 or +20 dB), or sit closer to the microphone.'
+  CheckClientQuiet   = 'The client''s voice was recorded much quieter than yours. The "Balanced sound" line above says how much it was turned up and where. If it keeps happening, raise the call app''s speaker volume.'
+  BalanceDone        = 'done - you {0} dB, client {1} dB (first sound track of the video)'
+  BalanceDoneCopy    = 'done - you {0} dB, client {1} dB (saved as {2}; the original file is unchanged)'
+  BalanceFailed      = 'FAILED ({0}); the original recording is unchanged'
+  BalanceOff         = 'skipped (turned off in config.json)'
+  BalanceUnknownLayout = 'NOT DONE: the video has {0} sound tracks instead of the usual 3, so it was left exactly as it was. The voice lines above assume tracks 2 and 3 are you and the client, so they may be wrong for this file.'
+  BalanceWhyFfmpeg   = 'ffmpeg exit {0}: {1}'
+  BalanceWhyLayout   = 'the new file had {0} video and {1} sound tracks'
+  BalanceWhyLength   = 'the length changed from {0} to {1} s'
+  BalanceWhyCopy     = 'the copied video or sound tracks did not match the original bit for bit'
+  BalanceWhyReplace  = 'could not replace the file; is it open in a video player? ({0})'
+  BalanceRestoreFailed = 'FAILED, and the recording could not be put back by itself. It is safe at {0} - move it back to {1}'
+  CheckEcho          = 'Note: the client''s voice is also loud in your microphone (speakers, not headphones). Headphones give a cleaner "who said what".'
+  StartFailed        = "Recording did NOT start:`n{0}"
+  Busy               = 'The recorder is still busy with the last button press. Try again in a few seconds.'
+  NothingToStop      = 'No call recording was running.'
+  ForeignRecording   = "OBS is recording something that is not a call recording, so it was left alone.{0}"
+  Saved              = "RECORDING SAVED`n`nNow checking the audio{0}.`nA message will appear when it is ready."
+  SavedExtraTranscript = ', writing the transcript'
+  SavedExtraSummary  = ' and the summary'
+  StopProblem        = "Stopping had a problem:`n{0}`n`n{1}"
+  FilesStillIncoming = "These recordings are still in {0} and will be handled on the next Stop:`n{1}"
+  ObsNotRestored     = "OBS did not close by itself. Close OBS from the tray icon; your normal OBS profile is put back the next time you press Start or Stop."
+}

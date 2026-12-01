@@ -1,0 +1,26 @@
+# Pre-commit checks. Install once: pip install pre-commit && pre-commit install
+# Requires gitleaks and bandit on PATH. Semgrep runs in CI (.github/workflows/security.yml).
+repos:
+  - repo: local
+    hooks:
+      - id: no-recordings
+        name: no recordings, transcripts or credentials in commits
+        entry: no recordings, transcripts or credentials may be committed
+        language: fail
+        files: (^recordings/|\.(mp4|mkv|wav|bin)$|(^|/)(transcript\.txt|summary\.md|CREDENTIALS\.md|paste-into-claude-for-summary\.txt)$)
+      - id: gitleaks-staged
+        name: gitleaks (secrets in staged diff)
+        entry: gitleaks git --pre-commit --staged --redact --no-banner --verbose
+        language: system
+        pass_filenames: false
+      - id: bandit
+        name: bandit (Python security scan, medium and high severity)
+        entry: bandit -q -ll
+        language: system
+        types: [python]
+      - id: unit-tests
+        name: analyzer unit tests
+        entry: python -m unittest discover -s tests -p "test_*.py"
+        language: system
+        pass_filenames: false
+        files: ^(scripts/analyze_tracks\.py|tests/test_analyze\.py|config\.json)$

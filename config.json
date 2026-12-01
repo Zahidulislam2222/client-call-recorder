@@ -1,0 +1,92 @@
+{
+  "recordingsRoot": "recordings",
+  "incomingFolderName": "_incoming",
+  "obsExe": "C:\\Program Files\\obs-studio\\bin\\64bit\\obs64.exe",
+  "obsProfileName": "Call Recorder",
+  "obsProfileFolder": "CallRecorder",
+  "video": {
+    "maxWidth": 1920,
+    "fps": 15,
+    "bitrateKbps": 2500,
+    "encoder": "h264_texture_amf"
+  },
+  "audio": {
+    "micDevice": "default",
+    "computerSound": "allSpeakers",
+    "skipSpeakersNamed": [
+      "FxSound"
+    ],
+    "speakerWatchSeconds": 3,
+    "speakerFullCheckSeconds": 60,
+    "mixedKbps": 160,
+    "trackKbps": 128
+  },
+  "startTimeoutSeconds": 25,
+  "checks": {
+    "speechDb": -45,
+    "speechFloorDb": -60,
+    "aboveNoiseDb": 10,
+    "noisePercentile": 10,
+    "minSpeechSeconds": 3,
+    "minVideoBrightness": 20,
+    "voiceBandHz": [
+      250,
+      3800
+    ],
+    "voiceRatio": 0.5,
+    "echoOverlap": 0.6,
+    "echoMinClientSeconds": 5,
+    "quietSpeechDb": -35,
+    "balanceWarnDb": 12
+  },
+  "balance": {
+    "enabled": true,
+    "targetSpeechDb": -20,
+    "maxGainDb": 30,
+    "denoiseWhenGainOverDb": 6,
+    "highpassHz": 80,
+    "denoiseReductionDb": 20,
+    "limiter": 0.89,
+    "fixedCopyName": "recording-fixed-sound.mp4",
+    "trackTitles": {
+      "balanced": "Both voices (balanced)",
+      "mixed": "Original mix",
+      "me": "Microphone (me)",
+      "client": "Computer sound (client)"
+    },
+    "durationToleranceSeconds": 1.0
+  },
+  "transcription": {
+    "enabled": true,
+    "model": "models\\ggml-large-v3-turbo-q5_0.bin",
+    "vadModel": "models\\ggml-silero-v5.1.2.bin",
+    "language": "auto",
+    "queueSeconds": 20
+  },
+  "summary": {
+    "enabled": true,
+    "claudeCommand": "claude",
+    "model": "",
+    "promptFile": "prompts\\summary.md",
+    "timeoutSeconds": 600
+  },
+  "desktopShortcuts": {
+    "start": {
+      "name": "Start Call Recording",
+      "hotkey": "CTRL+ALT+F9"
+    },
+    "stop": {
+      "name": "Stop Call Recording",
+      "hotkey": "CTRL+ALT+F10"
+    }
+  },
+  "obsControl": {
+    "connectTimeoutMs": 5000,
+    "requestTimeoutMs": 10000,
+    "stopRequestTimeoutMs": 30000,
+    "closeTimeoutSeconds": 30
+  },
+  "fileMoveRetrySeconds": 30,
+  "lockTimeoutSeconds": 60,
+  "stopTimeoutSeconds": 30
+}

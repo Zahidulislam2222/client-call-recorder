@@ -1,0 +1,25 @@
+# ---- Private: never commit (client recordings, credentials, private narrative, owner documents) ----
+recordings/
+CREDENTIALS.md
+PROJECT-DOSSIER.md
+TASKS.md
+memory/
+study/
+my-project-view/
+.claude/settings.local.json
+
+# ---- Generated on the PC ----
+backup/
+logs/
+models/
+state.json
+*.mp4
+*.mkv
+*.wav
+*.bin
+transcript.txt
+summary.md
+paste-into-claude-for-summary.txt
+__pycache__/
+.env*
+!.env.example

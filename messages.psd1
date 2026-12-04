@@ -7,6 +7,7 @@
   ObsOutputsBusy     = "OBS is busy ({0}).`n`nTurn that off in OBS, or close OBS, then press Start again."
   CannotControl      = "OBS is open but the recorder cannot control it.`n`nIf OBS asked about Safe Mode, choose 'Run in Normal Mode'. Otherwise close OBS and press Start again."
   StartTimeout       = "Recording did NOT start, so OBS was put back the way it was.`n`nPress Start again. If OBS shows a 'Crash Detected' box, choose 'Run in Normal Mode'."
+  StartTimeoutObsStuck = "Recording did NOT start, and OBS stopped responding.`n`nOpen Task Manager (Ctrl+Shift+Esc), right-click OBS Studio > End task, then press Start again. If it fails again, restart the PC.`n`nIf OBS later shows a 'Crash Detected' box, choose 'Run in Normal Mode'."
   StopNotProcessed   = "These call folders were saved but not checked yet; they will be checked on the next Stop:`n{0}"
   ProcessingFailed   = "Processing failed for:`n{0}`n{1}"
   CheckMeMissing     = 'Your voice is missing: check Windows Settings > Sound > Input (the right microphone, not muted), and in the call app set the microphone to the Windows default (the recorder only records that one).'

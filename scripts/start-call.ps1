@@ -75,7 +75,10 @@ try {
     exit 0
   }
   Write-Log 'recording did not start in time'
-  if ($state -and (Restore-Obs $state)) { Clear-State }
+  $restored = (-not $state) -or (Restore-Obs $state)
+  if ($restored) { Clear-State }
+  Exit-RecorderLock   # never hold the lock while a message waits for a click
+  if (-not $restored) { Say $Msg.StartTimeoutObsStuck 0 'error'; exit 1 }
   Say $Msg.StartTimeout 0 'error'
   exit 1
 } catch {

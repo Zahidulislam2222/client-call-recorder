@@ -64,7 +64,12 @@ SampleRate=48000
 ChannelSetup=Stereo
 "@
 Write-TextFile (Join-Path $profDir 'basic.ini') $ini
-Write-TextFile (Join-Path $profDir 'recordEncoder.json') (@{ rate_control = 'VBR'; bitrate = [int]$Cfg.video.bitrateKbps; preset = 'quality'; keyint_sec = 2 } | ConvertTo-Json -Compress)
+# Encoder settings differ per encoder (x264 presets are not AMF presets), so they come from config as-is.
+if (-not $Cfg.video.encoderSettings) { throw 'config.json video.encoderSettings is missing; it must match video.encoder (x264 and AMF use different presets).' }
+$encSettings = @{}
+foreach ($p in $Cfg.video.encoderSettings.PSObject.Properties) { $encSettings[$p.Name] = $p.Value }
+$encSettings.bitrate = [int]$Cfg.video.bitrateKbps
+Write-TextFile (Join-Path $profDir 'recordEncoder.json') ($encSettings | ConvertTo-Json -Compress)
 Write-TextFile (Join-Path $profDir 'service.json') (@{ type = 'rtmp_custom'; settings = @{ server = ''; key = '' } } | ConvertTo-Json -Compress)
 
 # ---- OBS scene collection (Start rewrites it each time, so new speakers are picked up) ----

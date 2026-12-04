@@ -8,7 +8,13 @@
     "maxWidth": 1920,
     "fps": 15,
     "bitrateKbps": 2500,
-    "encoder": "h264_texture_amf"
+    "encoder": "obs_x264",
+    "encoderSettings": {
+      "rate_control": "VBR",
+      "crf": 23,
+      "preset": "veryfast",
+      "keyint_sec": 2
+    }
   },
   "audio": {
     "micDevice": "default",
